@@ -79,7 +79,7 @@ int main() {
 
 
 // ==================================================
-// BAGIAN 2 - FITUR TAMBAH DATA LAUNDRY (ORANG 2)
+// BAGIAN 2 - FITUR TAMBAH DATA LAUNDRY (Ashwini)
 // ==================================================
 
 void tambahData(struct Laundry data[], int *jumlah) {
@@ -173,7 +173,7 @@ void tambahData(struct Laundry data[], int *jumlah) {
 
 
 // ==================================================
-// BAGIAN 3 - FITUR TAMPIL DATA LAUNDRY (ORANG 3)
+// BAGIAN 3 - FITUR TAMPIL DATA LAUNDRY (Aldrinz)
 // ==================================================
 
 void tampilData(struct Laundry data[], int jumlah) {
@@ -209,7 +209,7 @@ void tampilData(struct Laundry data[], int jumlah) {
 
 
 // ==================================================
-// BAGIAN 4 - FITUR UBAH STATUS LAUNDRY (ORANG 4)
+// BAGIAN 4 - FITUR UBAH STATUS LAUNDRY (Keisa)
 // ==================================================
 
 void ubahStatus(struct Laundry data[], int jumlah) {
@@ -251,7 +251,7 @@ void ubahStatus(struct Laundry data[], int jumlah) {
 
 
 // ==================================================
-// BAGIAN 5 - FITUR HITUNG PENDAPATAN (ORANG 5)
+// BAGIAN 5 - FITUR HITUNG PENDAPATAN (Asyifa)
 // ==================================================
 
 void hitungPendapatan(struct Laundry data[], int jumlah) {
@@ -271,7 +271,7 @@ void hitungPendapatan(struct Laundry data[], int jumlah) {
 
 
 // ==================================================
-// BAGIAN 6 - FILE HANDLING / PENYIMPANAN DATA (ORANG 6)
+// BAGIAN 6 - FILE HANDLING / PENYIMPANAN DATA (Jona)
 // ==================================================
 
 // Fungsi untuk menyimpan data laundry ke dalam file
