@@ -270,6 +270,8 @@ void hitungPendapatan(struct Laundry data[], int jumlah) {
 }
 
 
+
+
 // ==================================================
 // BAGIAN 6 - FILE HANDLING / PENYIMPANAN DATA (Jona)
 // ==================================================
@@ -277,74 +279,115 @@ void hitungPendapatan(struct Laundry data[], int jumlah) {
 // Fungsi untuk menyimpan data laundry ke dalam file
 void simpanFile(struct Laundry data[], int jumlah) {
 
-    FILE *file;
+    FILE *file = fopen("laundry.txt", "w");
 
-    file = fopen("laundry.txt", "w");
+    if (file == NULL) {
+        printf("Gagal menyimpan data!\n");
+        return;
+    }
 
-    if (file != NULL) {
+    int totalPendapatan = 0;
 
-        fprintf(file, "========================================\n");
-        fprintf(file, "       SISTEM INFORMASI LAUNDRY\n");
-        fprintf(file, "          LAPORAN DATA PELANGGAN\n");
-        fprintf(file, "========================================\n\n");
+    // Menghitung total pendapatan
+    for (int i = 0; i < jumlah; i++) {
+        totalPendapatan += data[i].total;
+    }
 
-        int pendapatan = 0;
+    // Menampilkan judul laporan
+    fprintf(file, "===============================================================\n");
+    fprintf(file, "                  SISTEM INFORMASI LAUNDRY                     \n");
+    fprintf(file, "                    LAPORAN DATA TRANSAKSI                     \n");
+    fprintf(file, "===============================================================\n\n");
 
-        for (int i = 0; i < jumlah; i++) {
+    fprintf(file, "+------+------------------------------+--------------+----------+---------------+----------------+\n");
+    fprintf(file, "| No   | Nama Pelanggan               | Jenis Layanan| Berat    | Total Harga   | Status         |\n");
+    fprintf(file, "+------+------------------------------+--------------+----------+---------------+----------------+\n");
 
-            fprintf(file, "DATA LAUNDRY KE-%d\n", i + 1);
-            fprintf(file, "----------------------------------------\n");
+    // Menampilkan seluruh data laundry
+    for (int i = 0; i < jumlah; i++) {
 
-            fprintf(file, "Nama       : %s\n", data[i].nama);
+        char *layanan;
+        char *status;
 
-            fprintf(file, "Layanan    : ");
-            if (data[i].layanan == 1) {
-                fprintf(file, "Cuci Kering\n");
-            } else {
-                fprintf(file, "Cuci Setrika\n");
-            }
-
-            fprintf(file, "Berat      : %.2f kg\n", data[i].berat);
-            fprintf(file, "Total      : Rp%d\n", data[i].total);
-
-            fprintf(file, "Status     : ");
-            if (data[i].status == 1) {
-                fprintf(file, "Diproses\n");
-            } else if (data[i].status == 2) {
-                fprintf(file, "Selesai\n");
-            } else {
-                fprintf(file, "Diambil\n");
-            }
-
-            fprintf(file, "----------------------------------------\n\n");
-
-            pendapatan += data[i].total;
+        if (data[i].layanan == 1) {
+            layanan = "Cuci Kering";
+        }
+        else {
+            layanan = "Cuci Setrika";
         }
 
-        fprintf(file, "JUMLAH PELANGGAN : %d\n", jumlah);
-        fprintf(file, "TOTAL PENDAPATAN : Rp%d\n", pendapatan);
-        fprintf(file, "========================================\n");
+        if (data[i].status == 1) {
+            status = "Diproses";
+        }
+        else if (data[i].status == 2) {
+            status = "Selesai";
+        }
+        else {
+            status = "Diambil";
+        }
 
-        fclose(file);
+        fprintf(file,
+                "| %-4d | %-28.28s | %-12s | %6.2f kg | Rp%-11d | %-14s |\n",
+                i + 1,
+                data[i].nama,
+                layanan,
+                data[i].berat,
+                data[i].total,
+                status);
     }
+
+    fprintf(file, "+------+------------------------------+--------------+----------+---------------+----------------+\n");
+
+    // Ringkasan pendapatan
+    fprintf(file, "\n");
+    fprintf(file, "===============================================================\n");
+    fprintf(file, "                    RINGKASAN PENDAPATAN                       \n");
+    fprintf(file, "===============================================================\n");
+    fprintf(file, "Jumlah Transaksi : %d\n", jumlah);
+    fprintf(file, "Total Pendapatan : Rp%d\n", totalPendapatan);
+    fprintf(file, "===============================================================\n");
+
+    // Penanda dan data asli untuk dibaca kembali
+    fprintf(file, "\nDATA\n");
+
+    for (int i = 0; i < jumlah; i++) {
+        fprintf(file, "%s|%d|%.2f|%d|%d\n",
+                data[i].nama,
+                data[i].layanan,
+                data[i].berat,
+                data[i].total,
+                data[i].status);
+    }
+
+    fclose(file);
+
+
 }
 
 
 // Fungsi untuk membaca data laundry dari file
 int bacaFile(struct Laundry data[]) {
 
-    FILE *file;
-
-    // Membuka file teks untuk membaca data
-    file = fopen("laundry.txt", "r");
+    FILE *file = fopen("laundry.txt", "r");
 
     if (file == NULL) {
         return 0;
     }
 
+    char baris[100];
+
+    // Mencari penanda DATA
+    while (fgets(baris, sizeof(baris), file) != NULL) {
+
+        if (strcmp(baris, "DATA\n") == 0 ||
+            strcmp(baris, "DATA") == 0) {
+            break;
+        }
+    }
+
     int jumlah = 0;
 
-    // Membaca data satu per satu
+    // Membaca data asli setelah penanda DATA
     while (jumlah < MAX &&
            fscanf(file, "%29[^|]|%d|%f|%d|%d\n",
                   data[jumlah].nama,
